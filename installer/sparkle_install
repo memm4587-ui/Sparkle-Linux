@@ -121,6 +121,46 @@ if [[ ! -f /mnt/etc/nsswitch.conf ]]; then
     printf "passwd: files systemd\ngroup: files systemd\nshadow: files systemd\nhosts: files dns\n" > /mnt/etc/nsswitch.conf
 fi
 
+cat << 'EOF' > /mnt/etc/passwd
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/dev/null:/usr/bin/false
+daemon:x:6:6:Daemon User:/dev/null:/usr/bin/false
+nobody:x:65534:65534:Unprivileged User:/dev/null:/usr/bin/false
+EOF
+
+cat << 'EOF' > /mnt/etc/group
+root:x:0:
+bin:x:1:daemon
+sys:x:2:
+kmem:x:3:
+tape:x:4:
+tty:x:5:
+daemon:x:6:
+floppy:x:7:
+disk:x:8:
+lp:x:9:
+dialout:x:10:
+audio:x:11:
+video:x:12:
+utmp:x:13:
+cdrom:x:15:
+adm:x:16:
+messagebus:x:18:
+systemd-journal:x:23:
+input:x:24:
+mail:x:34:
+kvm:x:61:
+systemd-bus-proxy:x:72:
+systemd-coredump:x:73:
+systemd-resolve:x:74:
+systemd-timesync:x:75:
+systemd-oom:x:76:
+uuidd:x:80:
+wheel:x:97:
+users:x:999:
+nogroup:x:65534:
+EOF
+
 chroot /mnt pwconv
 chroot /mnt grpconv
 chroot /mnt pwconv

@@ -1,7 +1,7 @@
 name="base"
 version="0.3.0"
 url=""
-deps="acl attr bash binutils bzip2 ca-certificates coreutils curl dash dosfstools e2fsprogs efibootmgr efivar expat fastfetch fish gcc gcc-libs git glibc iana-etc iproute2 kmod less libarchive libcap libxcrypt limine linux linux-pam lz4 nano ncurses openssl parted procps-ng readline sed shadow sparkle-release sprk sudo systemd util-linux wget xz zlib zstd"
+deps="acl attr bash bzip2 ca-certificates coreutils curl dash dosfstools e2fsprogs efibootmgr efivar expat fastfetch fish gcc-libs glibc iana-etc iproute2 kmod less libarchive libcap libxcrypt limine linux linux-pam lz4 nano ncurses openssl parted procps-ng readline sed shadow sparkle-release sprk sudo systemd util-linux wget xz zlib zstd"
 
 build() {
     mkdir -p "$PKG_DIR/etc"

@@ -1,0 +1,8 @@
+name="sparkle-release"
+version="Alpha Development"
+url=""
+deps=""
+
+build() {
+    cp -r "$SRC_DIR/etc" "$PKG_DIR/"
+}

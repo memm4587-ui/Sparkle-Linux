@@ -46,14 +46,14 @@ gptfdisk: gcc glibc ncurses popt util-linux
 grim: wayland
 harfbuzz: freetype glib glibc
 htop: glibc libcap ncurses
-hyprcursor: cairo gcc-libs glibc hyprlang librsvg libzip tomlplusplus
+hyprcursor: cairo gcc-libs glibc hyprlang libzip tomlplusplus
 hyprgraphics: cairo file gcc-libs glibc hyprutils libjpeg-turbo libpng libwebp pango pixman
 hyprland: abseil-cpp aquamarine cairo fontconfig freetype gcc-libs glibc harfbuzz hyprcursor hyprgraphics hyprlang hyprtoolkit hyprutils hyprwire iniparser libdrm libinput libxcursor libxkbcommon lua mesa muparser pango pixman re2 sdbus-cpp seatd systemd util-linux wayland wayland-protocols
 hyprlang: gcc-libs glibc hyprutils
 hyprtoolkit: aquamarine cairo fontconfig freetype gcc-libs glibc harfbuzz hyprgraphics hyprlang hyprutils libdrm libxkbcommon lua mesa pango pixman wayland wayland-protocols
 hyprutils: gcc-libs glibc pixman
-hyprwayland-scanner: gcc-libs glibc pugixml
-hyprwire: gcc-libs glibc hyprutils libffi pugixml
+hyprwayland-scanner: gcc-libs glibc
+hyprwire: gcc-libs glibc hyprutils libffi
 iana-etc:
 iniparser: glibc
 iproute2: glibc
@@ -83,7 +83,7 @@ libunistring: glibc
 libwebp: glibc libjpeg-turbo libpng
 libxau: glibc
 libxcrypt: glibc
-libxcursor: glibc libx11 libxfixes libxrender
+libxcursor: glibc
 libxkbcommon: glibc libxml2 wayland wayland-protocols
 libxml2: glibc xz zlib
 libzip: bzip2 glibc openssl xz zlib zstd
@@ -114,7 +114,7 @@ playerctl: glib
 popt: glibc
 procps-ng: glibc ncurses
 pv:
-qemu: asound atomic bzip2 curl epoxy fuse3 gbm glib glibc gnutls libjpeg-turbo libpng libseccomp libxkbcommon linux-pam ncurses pipewire pixman pulse sasl2 sdl2 slirp systemd usb zlib zstd
+qemu: bzip2 curl glib glibc libjpeg-turbo libpng libseccomp libxkbcommon linux-pam ncurses pixman systemd zlib zstd
 re2: abseil-cpp gcc-libs glibc
 readline: glibc ncurses
 ripgrep:
@@ -125,7 +125,7 @@ shadow: glibc libxcrypt linux-pam
 sl: glibc ncurses
 slurp: wayland
 sparkle-install:
-sprk: libarchive curl glibc
+sprk: curl glibc libarchive
 sudo: glibc linux-pam
 swaybg: wayland
 systemd: glibc kmod linux-pam util-linux xz zlib zstd
