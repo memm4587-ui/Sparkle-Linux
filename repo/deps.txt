@@ -1,60 +1,69 @@
 abseil-cpp: gcc-libs glibc
 acl: attr glibc
-alacritty: brotlicommon brotlidec bzip2 expat fontconfig freetype png16 zlib
-aquamarine: libdisplay-info gcc-libs glibc hyprutils libdrm libglvnd libinput mesa pixman seatd systemd wayland wayland-protocols
+alacritty:
+aquamarine: gcc-libs glibc hyprutils libdrm libglvnd libinput mesa pixman seatd systemd wayland wayland-protocols
 attr: glibc
-base: bash binutils coreutils curl dash fastfetch fish gcc git glibc iproute2 kmod less linux nano ncurses procps-ng readline shadow sparkle-release sprk systemd util-linux wget
-bash: ncurses readline
-binutils: bfd ctf ctf-nobfd fl gprofng opcodes sframe zlib zstd
+base: acl attr bash bzip2 ca-certificates coreutils curl dash dosfstools e2fsprogs efibootmgr efivar expat fastfetch fish gcc-libs glibc iana-etc iproute2 kmod less libarchive libcap libxcrypt limine linux linux-pam lz4 nano ncurses openssl parted procps-ng readline sed shadow sparkle-release sprk sudo systemd util-linux wget xz zlib zstd
+bash: coreutils glibc ncurses readline
+binutils: zlib zstd
 brightnessctl:
 brotli: glibc
-btop:
-bubblewrap: libcap
+btop: glibc
+bubblewrap: glibc libcap
 busybox:
 bzip2: glibc
 ca-certificates:
 cairo: fontconfig freetype glib glibc pixman zlib
-cmatrix: ncurses
-coreutils: acl attr glibc gmp libcap openssl
+cmatrix: glibc ncurses
+coreutils: glibc
 cpio: glibc
-curl: brotli libpsl glibc libidn2 nghttp2 openssl zlib zstd
+curl: ca-certificates glibc libidn2 nghttp2 openssl zlib zstd
 dash:
 dejavu-fonts: fontconfig
+dosfstools: glibc
 e2fsprogs: glibc util-linux
 efibootmgr: efivar glibc popt
 efivar: glibc
+elfutils: bzip2 glibc xz zlib zstd
 expat: glibc
 fastfetch:
 fd:
-file: xz bzip2 glibc xz zlib zstd
-fish:
-flatpak: acl appstream libarchive assuan blkid brotlicommon brotlidec bubblewrap bzip2 curl expat ffi fontconfig freetype fuse3 fyaml gdk_pixbuf gio glib glycin gmodule gobject gpg-error gpgme icudata icuuc idn2 json-glib libcap lz4 mount nghttp2 openssl ostree pcre2 png16 polkit-agent polkit-gobject psl seccomp systemd unistring wayland-client xau xml2 xmlb xz zlib zstd
+file: bzip2 glibc xz zlib zstd
+fish: glibc ncurses pcre2
+flatpak: bubblewrap
+flex: glibc
 fontconfig: expat freetype glibc
 freetype: bzip2 glibc zlib
-gcc: binutils glibc gmp isl linux-gate mpc mpfr zlib zstd
+fribidi: glibc
+gcc: binutils glibc gmp isl mpc mpfr zlib zstd
 gcc-libs: glibc
-git: curl expat idn2 nghttp2 openssl psl unistring zlib zstd
+gdbm: glibc
+git:
 glib: glibc libffi pcre2 util-linux zlib
-glibc: cns gb isoir165 jis jisx0213 ksc linux-api-headers linux-gate statically
-grim: ffi jpeg pixman png16 wayland wayland-client zlib
+glibc: linux-api-headers
+gmp: glibc
+gptfdisk: gcc glibc ncurses popt util-linux
+grim: wayland
 harfbuzz: freetype glib glibc
-htop: libcap ncurses
-hyprcursor: cairo gcc-libs glibc hyprlang libzip pixman tomlplusplus
-hyprgraphics: cairo gcc-libs glibc hyprutils libjpeg-turbo libwebp pango pixman
-hyprland: iniparser hyprwire abseil-cpp aquamarine cairo fontconfig freetype gcc-libs glibc harfbuzz hyprcursor hyprgraphics hyprlang hyprtoolkit hyprutils lcms2 libdrm libeis libglvnd libinput libxkbcommon lua mesa muparser pango pixman re2 seatd systemd wayland wayland-protocols
+htop: glibc libcap ncurses
+hyprcursor: cairo gcc-libs glibc hyprlang libzip tomlplusplus
+hyprgraphics: cairo file gcc-libs glibc hyprutils libjpeg-turbo libpng libwebp pango pixman
+hyprland: abseil-cpp aquamarine cairo fontconfig freetype gcc-libs glibc harfbuzz hyprcursor hyprgraphics hyprlang hyprtoolkit hyprutils hyprwire iniparser libdrm libinput libxcursor libxkbcommon lua mesa muparser pango pixman re2 sdbus-cpp seatd systemd util-linux wayland wayland-protocols
 hyprlang: gcc-libs glibc hyprutils
 hyprtoolkit: aquamarine cairo fontconfig freetype gcc-libs glibc harfbuzz hyprgraphics hyprlang hyprutils libdrm libxkbcommon lua mesa pango pixman wayland wayland-protocols
 hyprutils: gcc-libs glibc pixman
-hyprwayland-scanner: gcc-libs glibc pugixml
-hyprwire: gcc-libs glibc hyprutils libffi pugixml
+hyprwayland-scanner: gcc-libs glibc
+hyprwire: gcc-libs glibc hyprutils libffi
 iana-etc:
 iniparser: glibc
-iproute2: bzip2 elf glibc libcap mnl tirpc xtables xz zlib zstd
-jq: onig
+iproute2: glibc
+isl: glibc gmp
+jq:
+kitty: xxhash
 kmod: glibc openssl xz zlib zstd
 lcms2: glibc
 less: ncurses
-libarchive: lz4 acl attr bzip2 expat glibc libxml2 xz zlib zstd
+libarchive: acl attr bzip2 expat glibc libxml2 xz zlib zstd
 libcap: glibc
 libdisplay-info: glibc
 libdrm: glibc systemd
@@ -65,59 +74,74 @@ libglvnd: glibc
 libidn2: glibc
 libinput: glibc libevdev mtdev systemd
 libjpeg-turbo: glibc
+libmnl: glibc
 libpng: glibc zlib
 libpsl: glibc libidn2
 libseccomp: glibc
+libtirpc: glibc
+libunistring: glibc
 libwebp: glibc libjpeg-turbo libpng
 libxau: glibc
+libxcrypt: glibc
+libxcursor: glibc
 libxkbcommon: glibc libxml2 wayland wayland-protocols
 libxml2: glibc xz zlib
 libzip: bzip2 glibc openssl xz zlib zstd
-limine:
+limine: glibc
 linux: kmod
 linux-api-headers:
-linux-pam: glibc
-lolcat:
+linux-pam: gdbm glibc libxcrypt
+lolcat: glibc
 lua: glibc readline
 lz4: glibc
 mesa: expat gcc-libs glibc libdrm libglvnd wayland wayland-protocols zlib zstd
+mpc: glibc gmp mpfr
+mpfr: glibc gmp
 mtdev: glibc
 muparser: gcc-libs glibc
-nano: file bzip2 magic ncurses xz zlib zstd
-ncdu: ncurses
-ncurses: formw glibc menuw panelw
+nano: file glibc ncurses zlib
+ncdu: glibc ncurses
+ncurses: glibc
 neofetch:
+neovim: glibc
 nghttp2: glibc
 openssl: glibc zlib
-pango: glib cairo fontconfig freetype glib glibc harfbuzz
+pango: cairo fontconfig freetype glib glibc harfbuzz
 parted: glibc ncurses readline util-linux
+pcre2: bzip2 glibc zlib
 pixman: glibc
-playerctl: blkid ffi gio glib gmodule gobject mount pcre2 systemd zlib
+playerctl: glib
 popt: glibc
-procps-ng: glibc ncurses proc2 systemd
+procps-ng: glibc ncurses
+pv:
+qemu: bzip2 curl glib glibc libjpeg-turbo libpng libseccomp libxkbcommon linux-pam ncurses pixman systemd zlib zstd
 re2: abseil-cpp gcc-libs glibc
 readline: glibc ncurses
 ripgrep:
+sdbus-cpp: gcc-libs glibc systemd
 seatd: glibc systemd
-shadow: glibc linux-pam
-sl: ncurses
-slurp: brotlicommon brotlidec bzip2 cairo expat ffi fontconfig freetype pixman png16 wayland wayland-client wayland-cursor x11 xau xcb xcb-render xcb-shm xdmcp xext xkbcommon xrender zlib
-sparkle-release:
-sprk: acl libarchive bzip2 curl icudata icuuc idn2 lz4 nghttp2 openssl psl unistring xml2 xz zlib zstd
+sed: glibc
+shadow: glibc libxcrypt linux-pam
+sl: glibc ncurses
+slurp: wayland
+sparkle-install:
+sprk: curl glibc libarchive
 sudo: glibc linux-pam
-swaybg: blkid brotlicommon brotlidec bzip2 cairo expat ffi fontconfig freetype gdk_pixbuf gio glib glycin gmodule gobject mount pcre2 pixman png16 seccomp systemd wayland wayland-client x11 xau xcb xcb-render xcb-shm xdmcp xext xrender zlib
-systemd: libseccomp glibc kmod linux-pam util-linux xz zlib zstd
+swaybg: wayland
+systemd: glibc kmod linux-pam util-linux xz zlib zstd
+test:
+tmux:
 tomlplusplus: gcc-libs glibc
 tree:
-tty-clock: ncurses
-util-linux: blkid bzip2 crypt fdisk glibc magic mount ncurses readline smartcols systemd udev uuid xz zlib zstd
-wayland: libffi expat glibc libffi libxml2
+tty-clock: glibc ncurses
+util-linux: glibc ncurses zlib
+wayland: expat glibc libffi libxml2
 wayland-protocols: wayland
-wget: ffi gmp gnutls idn2 nettle p11-kit pcre2 psl tasn1 unistring uuid zlib
-wl-clipboard: ffi wayland wayland-client
+wget:
+wl-clipboard: wayland
 xkeyboard-config:
-xxhash:
+xxhash: glibc
 xz: glibc
 zlib:
-zsh: gdbm libcap ncurses
+zsh: gdbm glibc libcap ncurses
 zstd: glibc

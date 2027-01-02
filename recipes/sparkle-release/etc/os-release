@@ -1,0 +1,9 @@
+NAME="Sparkle Linux"
+PRETTY_NAME="Sparkle Linux Alpha Development"
+ID=sparkle
+ID_LIKE=lfs
+VERSION_ID="Alpha Development"
+ANSI_COLOR="38;2;255;105;180"
+HOME_URL="https://github.com/Sparkle-Linux/Sparkle-Linux"
+SUPPORT_URL="https://discord.gg/Hn6KAGcjtX"
+BUG_REPORT_URL="https://github.com/Sparkle-Linux/Sparkle-Linux/issues"

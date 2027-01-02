@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026-2027 toasterbread001 and Sparkle Linux contributors
+
 /*
  * TODO
  * 1. Этап установки пакета после того как fetch.cpp засунул пакет
@@ -65,9 +68,9 @@ namespace fs = std::filesystem;
 		std::error_code iter_ec;
 		for (const auto& entry: fs::recursive_directory_iterator(pkg_dir, fs::directory_options::skip_permission_denied, iter_ec))
 		{
-			auto rel = fs::relative(entry.path(), pkg_dir, ec);
+			auto rel = entry.path().lexically_relative(pkg_dir);
 			std::string rel_str = rel.generic_string();
-				if (rel == ".POST_INSTALL" || rel == ".DEPS" || rel == "bin" || rel == "sbin" || rel == "lib" || rel == "lib64" || rel == "usr/sbin" || rel == "usr/lib64")
+				if (rel == ".POST_INSTALL" || rel == ".DEPS" || rel == ".INSTALLED" || rel == "bin" || rel == "sbin" || rel == "lib" || rel == "lib64" || rel == "usr/sbin" || rel == "usr/lib64")
 				{
 					continue;
 				}
@@ -131,9 +134,9 @@ namespace fs = std::filesystem;
 		std:: error_code iter_ec;
 		for (const auto& entry : fs::recursive_directory_iterator(pkg_dir, fs::directory_options::skip_permission_denied, iter_ec))
 			{
-				auto rel = fs::relative(entry.path(), pkg_dir, ec);
+				auto rel = entry.path().lexically_relative(pkg_dir);
 			std::string rel_str = rel.generic_string();
-				if (rel == ".POST_INSTALL" || rel == ".DEPS" || rel == "bin" || rel == "sbin" || rel == "lib" || rel == "lib64" || rel == "usr/sbin" || rel == "usr/lib64")
+				if (rel == ".POST_INSTALL" || rel == ".DEPS" || rel == ".INSTALLED" || rel == "bin" || rel == "sbin" || rel == "lib" || rel == "lib64" || rel == "usr/sbin" || rel == "usr/lib64")
 				{
 					continue;
 				}
@@ -141,7 +144,8 @@ namespace fs = std::filesystem;
 				if (fs::is_regular_file(status) || fs::is_symlink(status))
 				{
 					fs::path target = fs::path("/") / rel;
-					if (fs::is_symlink(fs::symlink_status(target, ec)))
+					if (fs::is_symlink(fs::symlink_status(target, ec)) &&
+					    fs::read_symlink(target, ec) == pkg_dir / rel)
 						{
 							fs::remove(target, ec);
 						}
